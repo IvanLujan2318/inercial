@@ -45,7 +45,7 @@ function dibuja() {
   const orilla = Math.max(56, W * .13), L = (W - 2 * orilla) / n, m = L / S;
   const yT = Math.max(150, A * .34), h = H * m, yA = yT + A * .24, yF = yT + A * .33, x0 = orilla, x1 = W - orilla;
   const s = [];
-  const olas = (y, a, k) => { let d = `M0 ${y}`; for (let x = 0; x <= W; x += 30) d += `L${x} ${(y + a * Math.sin(x / W * k + a)).toFixed(1)}`; return d + `L${W} ${A + 2}L0 ${A + 2}Z`; };
+  const olas = (y, a, k) => { let d = `M0 ${y}`; for (let x = 0; x <= W + 30; x += 30) d += `L${x} ${(y + a * Math.sin(x / W * k + a)).toFixed(1)}`; return d + `L${W} ${A + 2}L0 ${A + 2}Z`; };
   const cauce = `M-4 ${yT + 6}H${x0}L${x0 + 6} ${yT + 34}C${x0 + L * .16} ${yT + 60} ${x0 + L * .12} ${yF} ${x0 + L * .34} ${yF}H${x1 - L * .34}C${x1 - L * .12} ${yF} ${x1 - L * .16} ${yT + 60} ${x1 - 6} ${yT + 34}L${x1} ${yT + 6}H${W + 4}V${A + 2}H-4Z`;
   // agua, terreno y estratos
   s.push(`<rect x="${x0}" y="${yA}" width="${x1 - x0}" height="${yF - yA + 8}" fill="#a9b9c2"/><path d="M${x0} ${yA}H${x1}" stroke="#5d7887" stroke-width="2"/>`);
